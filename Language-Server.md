@@ -9,15 +9,17 @@ let g:lsc_server_commands = {'dart': 'dart_language_server'}
 # C/C++ - using Clang
 
 ```bash
- git clone https://github.com/cquery-project/cquery.git --recursive && cd cquery && mkdir build && cd build
- cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=~/.local -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
+ git clone https://github.com/cquery-project/cquery.git --recursive
+ cd cquery && mkdir build && cd build
+ cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=~/.local \
+          -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
  make -j8 && make install
 ```
 
 ```viml
 let g:lsc_server_commands = {
-                 \ 'c': 'cquery --init="{\"cacheDirectory\": \"/tmp/cquery_cache\"}"',
-                 \ 'cpp': 'cquery --init="{\"cacheDirectory\": \"/tmp/cquery_cache\"}"',
-                 \ 'python' : 'pyls',
-                 \ }
+  \ 'c': 'cquery --init="{\"cacheDirectory\": \"/tmp/cquery_cache\"}"',
+  \ 'cpp': 'cquery --init="{\"cacheDirectory\": \"/tmp/cquery_cache\"}"',
+  \ 'python' : 'pyls',
+  \ }
 ```
