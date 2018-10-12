@@ -20,6 +20,16 @@ let g:lsc_server_commands = {'dart': 'dart_language_server'}
 let g:lsc_server_commands = {
   \ 'c': 'cquery --init="{\"cacheDirectory\": \"/tmp/cquery_cache\"}"',
   \ 'cpp': 'cquery --init="{\"cacheDirectory\": \"/tmp/cquery_cache\"}"',
-  \ 'python' : 'pyls',
   \ }
 ```
+
+# Python
+
+```bash
+pip install 'python-language-server[all]'
+```
+
+```viml
+let g:lsc_server_commands = { 'python' : 'pyls'}
+```
+
