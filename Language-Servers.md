@@ -33,3 +33,31 @@ pip install 'python-language-server[all]'
 let g:lsc_server_commands = { 'python' : 'pyls'}
 ```
 
+# Elixir - JakeBecker/ElixirLS
+
+First, clone ElixirLS into a directory of your choosing:
+
+`git clone https://github.com/JakeBecker/elixir-ls.git`
+
+Then run:
+
+```
+mix compile; mix elixir_ls.release -o <output_directory>
+```
+
+Make sure `<output_directory>/language_server.sh` is executable.
+
+Add the following to your `.bash_profile`:
+
+- bash_profile
+```
+function elixir-language-server() {
+  (<output_directory>/language_server.sh $*)
+}
+```
+- vimrc
+```viml
+let g:lsc_server_commands = {
+  \ 'elixir': 'elixir-language-server'
+  \ }
+```
