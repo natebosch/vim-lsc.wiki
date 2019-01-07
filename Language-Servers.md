@@ -61,3 +61,7 @@ let g:lsc_server_commands = {
   \ 'elixir': 'elixir-language-server'
   \ }
 ```
+
+# Scala
+
+Scala metals provides install instructions [explicitly for vim-lsc](https://scalameta.org/metals/docs/editors/vim.html)
