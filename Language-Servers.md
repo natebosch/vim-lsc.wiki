@@ -1,10 +1,6 @@
-# Dart - dart_language_server
+# Dart - Dart Analysis Server
 
-Install with `pub global activate dart_language_server`. See https://github.com/natebosch/dart_language_server
-
-```viml
-let g:lsc_server_commands = {'dart': 'dart_language_server'}
-```
+The Dart and Flutter SDK ships with an analysis server with a `--lsp` flag. Install the [`vim-lsc-dart` plugin](https://github.com/natebosch/vim-lsc-dart) to configure this client automatically.
 
 # C/C++ - using Clang
 - bash setup
