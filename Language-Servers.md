@@ -60,4 +60,12 @@ let g:lsc_server_commands = {
 
 # Scala
 
-Scala metals provides install instructions [explicitly for vim-lsc](https://scalameta.org/metals/docs/editors/vim.html)
+You can find instructions on how to bootstrap Metals for `vim-lsc` [here on the Metals website](https://scalameta.org/metals/docs/editors/vim.html#using-an-alternative-lsp-client)
+
+You'll want to make sure that you correctly have the `--java-opt -Dmetals.client=vim-lsc` set correctly to `vim-lsc`. Then you you can include the following in your `.vimrc`.
+
+```viml
+let g:lsc_server_commands = {
+  \ 'scala': 'metals-vim'
+  \ }
+```
