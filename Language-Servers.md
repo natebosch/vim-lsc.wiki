@@ -69,3 +69,15 @@ let g:lsc_server_commands = {
   \ 'scala': 'metals-vim'
   \ }
 ```
+
+# JavaScript
+
+```sh
+npm install -g typescript typescript-language-server
+```
+- vimrc
+```viml
+let g:lsc_server_commands = {
+  \ 'javascript': 'typescript-language-server --stdio'
+  \ }
+```
