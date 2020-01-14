@@ -62,7 +62,7 @@ let g:lsc_server_commands = {
 
 You can find instructions on how to bootstrap Metals for `vim-lsc` [here on the Metals website](https://scalameta.org/metals/docs/editors/vim.html#using-an-alternative-lsp-client)
 
-You'll want to make sure that you correctly have the `--java-opt -Dmetals.client=vim-lsc` set correctly to `vim-lsc`. Then you you can include the following in your `.vimrc`.
+You'll want to make sure that you correctly have the `--java-opt -Dmetals.client=vim-lsc` set correctly to `vim-lsc`. Then you can include the following in your `.vimrc`.
 
 ```viml
 let g:lsc_server_commands = {
@@ -126,4 +126,56 @@ npm install -g vscode-css-languageserver-bin
 let g:lsc_server_commands = {
   \ 'css': 'css-languageserver --stdio'
   \ }
+```
+
+# Golang - gopls
+
+Set `$GOPATH` and ensure `$PATH` includes `$GOPATH/bin`
+
+```sh
+go get golang.org/x/tools/gopls@latest
+```
+
+Please use the official gopls settings found [here](https://github.com/golang/tools/blob/master/gopls/doc/vim.md)
+
+
+# Vim
+
+```sh
+npm install  vim-language-server
+```
+
+```viml
+let g:lsc_server_commands = {
+  \ 'vim' : {
+  \   'name': 'vim-language-server',
+  \   'command': 'vim-language-server --stdio',
+  \      'message_hooks': {
+  \          'initialize': {
+  \              'initializationOptions': { 'vimruntime': $VIMRUNTIME, 'runtimepath': &rtp },
+  \          },
+  \      },
+  \   },
+  \}
+```
+
+# Other
+
+If all you want is linting you can use [efm-languageserver](https://github.com/mattn/efm-langserver). efm-languageserver is a general purpose languageserver used like vim's `compiler plugins` and `errorformat` settings. For more information consult their documentation [here](https://github.com/mattn/efm-langserver)
+
+
+Set `$GOPATH` and ensure `$PATH` includes `$GOPATH/bin`
+
+```sh
+go get github.com/mattn/efm-langserver
+```
+
+```viml
+let g:lsc_server_commands = {
+  \ 'mail' : {
+  \   'name': 'efm-langserver',
+  \   'command': 'efm-langserver -c=path/to/config.yaml',
+  \   'suppress_stderr': v:true,
+  \  },
+  \}
 ```
