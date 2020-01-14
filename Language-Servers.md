@@ -101,3 +101,16 @@ let g:lsc_server_commands = {
   \  },
   \}
 ```
+
+# HTML
+
+```sh
+npm install -g vscode-html-languageserver-bin
+```
+
+- vimrc
+```viml
+let g:lsc_server_commands = {
+  \ 'html': 'html-languageserver --stdio'
+  \ }
+```
