@@ -81,3 +81,23 @@ let g:lsc_server_commands = {
   \ 'javascript': 'typescript-language-server --stdio'
   \ }
 ```
+
+# PHP
+
+```sh
+npm install -g intelephense
+```
+
+- vimrc
+```viml
+let g:lsc_server_commands = {
+  \ 'php': {
+  \    'command': 'intelephense --stdio',
+  \    'message_hooks': {
+  \        'initialize': {
+  \            'initializationOptions': {'storagePath': '/tmp/intelephense'},
+  \        },
+  \    },
+  \  },
+  \}
+```
