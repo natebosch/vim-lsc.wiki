@@ -114,3 +114,16 @@ let g:lsc_server_commands = {
   \ 'html': 'html-languageserver --stdio'
   \ }
 ```
+
+# CSS
+
+```sh
+npm install -g vscode-css-languageserver-bin
+```
+
+- vimrc
+```viml
+let g:lsc_server_commands = {
+  \ 'css': 'css-languageserver --stdio'
+  \ }
+```
