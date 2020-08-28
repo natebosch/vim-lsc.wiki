@@ -179,3 +179,16 @@ let g:lsc_server_commands = {
   \  },
   \}
 ```
+
+# Bash/sh
+
+```sh
+npm install -g bash-language-server
+```
+
+- vimrc
+```viml
+let g:lsc_server_commands = {
+  \ 'sh': 'bash-language-server start'
+  \ }
+```
