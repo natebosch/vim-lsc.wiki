@@ -157,7 +157,7 @@ Please use the official gopls settings found [here](https://github.com/golang/to
 # Vim
 
 ```sh
-npm install  vim-language-server
+npm install -g vim-language-server
 ```
 
 ```viml
