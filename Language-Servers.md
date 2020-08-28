@@ -72,6 +72,8 @@ let g:lsc_server_commands = {
 
 # JavaScript
 
+## typescript-language-server
+
 ```sh
 npm install -g typescript typescript-language-server
 ```
@@ -81,6 +83,19 @@ let g:lsc_server_commands = {
   \ 'javascript': 'typescript-language-server --stdio'
   \ }
 ```
+
+## javascript-typescript-langserver
+
+```sh
+npm install -g javascript-typescript-langserver
+```
+- vimrc
+```viml
+let g:lsc_server_commands = {
+  \ 'javascript': 'javascript-typescript-stdio'
+  \ }
+```
+
 
 # PHP
 
