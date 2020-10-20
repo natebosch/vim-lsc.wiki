@@ -2,7 +2,10 @@
 
 The Dart and Flutter SDK ships with an analysis server with a `--lsp` flag. Install the [`vim-lsc-dart` plugin](https://github.com/natebosch/vim-lsc-dart) to configure this client automatically.
 
-# C/C++ - using Clang
+# C/C++
+
+## Using cquery
+
 - bash setup
 ```bash
  git clone https://github.com/cquery-project/cquery.git --recursive
