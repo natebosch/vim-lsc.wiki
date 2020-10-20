@@ -4,25 +4,28 @@ The Dart and Flutter SDK ships with an analysis server with a `--lsp` flag. Inst
 
 # C/C++
 
-## Using cquery
+## Using clangd
 
-- bash setup
-```bash
- git clone https://github.com/cquery-project/cquery.git --recursive
- cd cquery && mkdir build && cd build
- cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=~/.local \
-          -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
- make -j8 && make install
-```
-- vimrc
-```viml
+`clangd` comes with the clang package on most Linux distributions. On macOS you need to install the llvm package from Homebrew and look in
+`/usr/local/opt/llvm/bin` for the `clangd` binary.
+
+vimrc:
+
+```vim
 let g:lsc_server_commands = {
-  \ 'c': 'cquery --init="{\"cacheDirectory\": \"/tmp/cquery_cache\"}"',
-  \ 'cpp': 'cquery --init="{\"cacheDirectory\": \"/tmp/cquery_cache\"}"',
-  \ }
+    \ 'cpp': {
+        \ 'command': 'clangd --background-index',
+        \ 'suppress_stderr': v:true
+    \},
+    \ 'c': {
+        \ 'command': 'clangd --background-index',
+        \ 'suppress_stderr': v:true
+    \},
+\}
 ```
 
 # Python
+
 - bash setup
 ```bash
 pip install 'python-language-server[all]'
