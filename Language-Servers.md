@@ -213,3 +213,35 @@ let g:lsc_server_commands = {
   \ 'sh': 'bash-language-server start'
   \ }
 ```
+
+# Java
+
+* [Install Eclipse JDT Language Server](https://github.com/eclipse/eclipse.jdt.ls#building-from-the-command-line)
+* Create a executable script (jdt_language_server) with the content below and make sure it is in your $PATH
+
+```sh
+#/usr/bin/env sh
+
+JDTLS=<path-to-jdt.ls-folder>
+
+java -Declipse.application=org.eclipse.jdt.ls.core.id1 \
+     -Dosgi.bundles.defaultStartLevel=4 \
+     -Declipse.product=org.eclipse.jdt.ls.core.product \
+     -Dlog.protocol=true \
+     -Dlog.level=ALL \
+     -noverify \
+     -Xmx1G \
+     -jar $JDTLS/org.eclipse.jdt.ls.product/target/repository/plugins/org.eclipse.equinox.launcher_<version>.jar \
+     -configuration $JDTLS/org.eclipse.jdt.ls.product/target/repository/config_linux \
+     --add-modules=ALL-SYSTEM \
+     --add-opens java.base/java.util=ALL-UNNAMED \
+     --add-opens java.base/java.lang=ALL-UNNAMED \
+     "$@"
+```
+
+- vimrc
+```viml
+let g:lsc_server_commands = {
+  \ 'java': 'jdt_language_server -data ' . getcwd()
+  \ }
+```
