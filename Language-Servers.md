@@ -245,3 +245,21 @@ let g:lsc_server_commands = {
   \ 'java': 'jdt_language_server -data ' . getcwd()
   \ }
 ```
+
+# Rust
+
+Install the [rust-analyzer](https://rust-analyzer.github.io/manual.html#installation) either through binary installation or with rustup as mentioned in the docs. Here is the simpler binary installation for linux: 
+```sh
+curl -L https://github.com/rust-analyzer/rust-analyzer/releases/latest/download/rust-analyzer-linux -o ~/.local/bin/rust-analyzer
+chmod +x ~/.local/bin/rust-analyzer
+```
+If using this method, ensure `~/.local/bin` is listed in the `$PATH` variable.
+
+For other platforms, download the [latest release binary](https://github.com/rust-analyzer/rust-analyzer/releases/latest) and make similar changes. 
+
+- vimrc
+```
+let g:lsc_server_commands = {
+  \  "rust": "rust-analyzer",
+  \ }
+```
