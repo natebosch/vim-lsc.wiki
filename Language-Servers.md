@@ -263,3 +263,18 @@ let g:lsc_server_commands = {
   \  "rust": "rust-analyzer",
   \ }
 ```
+
+# Clojure
+
+```sh
+sudo bash < <(curl -s https://raw.githubusercontent.com/clojure-lsp/clojure-lsp/master/install)
+```
+
+- vimrc
+
+```viml
+let g:lsc_server_commands = {
+  \ 'clojure': 'clojure-lsp',
+  \ }
+
+```
