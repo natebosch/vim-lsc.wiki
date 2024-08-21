@@ -32,7 +32,7 @@ pip install 'python-language-server[all]'
 ```
 - vimrc
 ```viml
-let g:lsc_server_commands = { 'python' : 'pyls'}
+let g:lsc_server_commands = { 'python' : 'pylsp'}
 ```
 
 # Elixir - JakeBecker/ElixirLS
